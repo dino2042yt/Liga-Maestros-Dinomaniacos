@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Liga de los Ocho Maestros</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style id="css">
+:root{--bg:#eef2f8;--card:#fff;--ink:#0f1e3d;--mute:#5d6b86;--line:#d3dbea;--red:#d9382e;--gold:#b98200;--ok:#17814a;--hi:#fff4d6;--band:#0f1e3d;--bandtx:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1223;--card:#132038;--ink:#e8eefc;--mute:#92a1c0;--line:#263556;--red:#ff6a5c;--gold:#f2c14e;--ok:#4cc38a;--hi:#2a2412;--band:#16254a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1223;--card:#132038;--ink:#e8eefc;--mute:#92a1c0;--line:#263556;--red:#ff6a5c;--gold:#f2c14e;--ok:#4cc38a;--hi:#2a2412;--band:#16254a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:16px;background:var(--band);color:var(--bandtx);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.ball{flex:none;width:46px;height:46px;border-radius:50%;background:linear-gradient(#e0392f 0 46%,#fff 46% 54%,#f4f4f4 54%);border:3px solid #fff;position:relative}
+.ball:after{content:"";position:absolute;inset:50% auto auto 50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;border:3px solid #222}
+h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em}
+header p{margin:3px 0 0;font-size:13px;opacity:.8}
+.pill{margin-left:auto;flex:none;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600}
+nav{display:flex;gap:6px;margin-bottom:14px}
+nav button{flex:1;padding:10px 8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:17px}
+p.hint{margin:8px 0 0;color:var(--mute);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0}
+input,select{flex:1 1 160px}
+textarea{width:100%;min-height:90px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--red);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:700}
+.btn.alt{background:var(--ink);color:var(--bg)}
+.btn:disabled,.slot:disabled{opacity:.5;cursor:not-allowed}
+.ghost{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:5px 10px;font-size:13px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+ul.pl{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+ul.pl li{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.q td{background:var(--hi)}
+tr.q td:first-child{box-shadow:inset 4px 0 var(--gold)}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:start}
+.col h3{margin:0 0 8px;font-size:15px}
+.col small{color:var(--mute);font-weight:400}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.mc.next{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.tag{font-size:13px;font-weight:700;color:var(--red);margin-bottom:6px}
+.slot{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-weight:600}
+.slot.empty{color:var(--mute);font-weight:400;font-style:italic}
+.slot.win{background:var(--ok);color:#fff;border-color:var(--ok)}
+.slot.lose{opacity:.45;text-decoration:line-through}
+.sd{flex:none;min-width:26px;text-align:center;border-radius:99px;background:var(--gold);color:#fff;font-size:12px;padding:1px 6px}
+.vs{text-align:center;color:var(--mute);font-size:13px;margin:3px 0}
+.mc .ghost{margin-top:8px}
+.champ{text-align:center;background:linear-gradient(135deg,#f2c14e,#e0392f);color:#1b1305;border-radius:14px;padding:22px;margin-bottom:14px}
+.champ b{display:block;font-size:30px;letter-spacing:-.02em}
+.rule{border-left:4px solid var(--gold);padding:8px 12px;background:var(--hi);border-radius:0 8px 8px 0;font-size:14px;margin-bottom:14px}
+.err{color:var(--red);font-weight:600;margin:8px 0 0;font-size:14px}
+summary{cursor:pointer;font-weight:700}
+.found{border-left:4px solid var(--gold);background:var(--hi);border-radius:0 8px 8px 0;padding:10px 12px;margin-top:8px}
+@media (max-width:560px){header{flex-wrap:wrap}.pill{margin-left:0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="application/json" id="league-data">{}</script>
+<script id="logic">
+const K=32,START=1000,KEY="liga8maestros_v1";
+const VALID=["players","rank","bracket"],h0=location.hash.slice(1);
+const ORG=/[?&]organizador/.test(location.search);
+let admin=ORG,q="";
+let S=load(),tab=VALID.includes(h0)?h0:(S.players.length?"rank":"players"),armed=null,note="",io="";
+function fresh(){return{phase:"reg",players:[],matches:[],bracket:null}}
+function load(){
+  let a=null,b=null;
+  try{const o=JSON.parse(document.getElementById("league-data").textContent);if(o&&Array.isArray(o.players))a=o}catch(e){}
+  if(ORG)try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.players))b=d}catch(e){}
+  return b&&(!a||(b.v||0)>=(a.v||0))?b:(a||fresh());
+}
+function legacy(){return null}
+/* Los cambios se guardan como borrador en este navegador; para publicarlos se descarga la página actualizada */
+function save(){S.v=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function build(){
+  const data=JSON.stringify(S).replace(/</g,"\\u003c");
+  return'<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><title>'+esc(document.title)+'</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style id="css">'+document.getElementById("css").textContent+'</style></head><body><div id="app"></div><script type="application/json" id="league-data">'+data+'<\/script><script id="logic">'+document.getElementById("logic").textContent+'<\/script></body></html>';
+}
+function found(){
+  const t=q.trim().toLowerCase();if(!t)return"";
+  const st=standings(),hits=st.map((r,i)=>({r,i})).filter(x=>x.r.name.toLowerCase().includes(t)).slice(0,5);
+  if(!hits.length)return'<p class="hint">No hay ningún entrenador con ese nombre.</p>';
+  return hits.map(({r,i})=>`<div class="found"><b>${esc(r.name)}</b>: puesto ${i+1} de ${st.length}, ${r.elo} de Elo, ${r.w} victorias y ${r.l} derrotas.${i<8&&!S.bracket?" Está entre los 8 que pasan al torneo.":""}${bnote(r.id)}</div>`).join("");
+}
+function bnote(id){
+  const b=S.bracket;if(!b)return"";
+  if(!b.seeds.includes(id))return" No está en el cuadro del torneo.";
+  if(b.w[6]===id)return" ¡Es el campeón!";
+  const P=parts(b);let last=0;P.forEach((p,i)=>{if(p.includes(id))last=i});
+  const r=ROUNDS[last<4?0:last<6?1:2][0].toLowerCase(),w=b.w[last];
+  return w&&w!==id?" Eliminado en "+r+".":" Sigue en el torneo ("+r+").";
+}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nm=id=>{const p=S.players.find(p=>p.id===id);return p?p.name:"?"};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* Elo recalculado desde el historial: así se puede deshacer cualquier combate */
+function standings(){
+  const m=new Map(S.players.map(p=>[p.id,{id:p.id,name:p.name,elo:START,w:0,l:0}]));
+  for(const x of S.matches){
+    const a=m.get(x.w),b=m.get(x.l);if(!a||!b)continue;
+    const e=1/(1+Math.pow(10,(b.elo-a.elo)/400));
+    const d=Math.max(1,Math.round(K*(1-e)));
+    a.elo+=d;a.w++;b.elo=Math.max(0,b.elo-d);b.l++;
+  }
+  return[...m.values()].sort((a,b)=>b.elo-a.elo||b.w-a.w||a.l-b.l||a.name.localeCompare(b.name));
+}
+
+/* Cuadro: 0-3 cuartos (3v3), 4-5 semifinales (6v6), 6 final (6v6). Siembra 1v8, 4v5, 2v7, 3v6 */
+function parts(b){const s=b.seeds,w=b.w;return[[s[0],s[7]],[s[3],s[4]],[s[1],s[6]],[s[2],s[5]],[w[0],w[1]],[w[2],w[3]],[w[4],w[5]]]}
+function setWin(i,p){
+  const b=S.bracket;b.w[i]=p;
+  for(let j=4;j<7;j++){const pp=parts(b)[j];if(b.w[j]&&!pp.includes(b.w[j]))b.w[j]=null}
+}
+const ROUNDS=[["Cuartos de final","3 contra 3",[0,1,2,3]],["Semifinales","6 contra 6",[4,5]],["Gran final","6 contra 6",[6]]];
+
+function confirmed(k){
+  if(armed===k){armed=null;return true}
+  armed=k;render();
+  setTimeout(()=>{if(armed===k){armed=null;render()}},4000);
+  return false;
+}
+
+function act(a,d){
+  if(a!=="tab"&&!admin)return;
+  if(a==="tab"){tab=d.v;try{history.replaceState(null,"","#"+d.v)}catch(e){}}
+  else if(a==="add"){
+    const el=$("#nm"),vs=el?el.value.split(/[,\n]/).map(s=>s.trim()).filter(Boolean):[],dup=[];
+    if(!vs.length||S.phase!=="reg")return;
+    for(const v of vs){if(S.players.some(p=>p.name.toLowerCase()===v.toLowerCase()))dup.push(v);else S.players.push({id:uid(),name:v.slice(0,24)})}
+    if(dup.length)note="Ya estaban inscritos: "+dup.join(", ");
+    save();render();const n=$("#nm");if(n)n.focus();return;
+  }
+  else if(a==="del"){S.players=S.players.filter(p=>p.id!==d.id)}
+  else if(a==="result"){
+    const w=$("#sw").value,l=$("#sl").value;
+    if(!w||!l||w===l){note="Elige dos entrenadores distintos.";render();return}
+    S.matches.push({w,l,t:Date.now()});
+  }
+  else if(a==="undo"){S.matches.splice(+d.i,1)}
+  else if(a==="close"){
+    if(S.players.length<8)return;
+    S.bracket={seeds:standings().slice(0,8).map(r=>r.id),w:Array(7).fill(null)};
+    S.phase="bracket";tab="bracket";
+  }
+  else if(a==="win"){setWin(+d.i,d.p)}
+  else if(a==="clr"){setWin(+d.i,null)}
+  else if(a==="reopen"){if(!confirmed("reopen"))return;S.phase="reg";S.bracket=null;tab="rank"}
+  else if(a==="reset"){if(!confirmed("reset"))return;S=fresh();tab="players";io=""}
+  else if(a==="export"){io=JSON.stringify(S)}
+  else if(a==="adopt"){const o=legacy();if(o)S=o}
+  else if(a==="dl"){const u=URL.createObjectURL(new Blob([build()],{type:"text/html"})),l=document.createElement("a");l.href=u;l.download="index.html";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);return}
+  else if(a==="import"){
+    try{const o=JSON.parse($("#io").value);
+      if(!o||!Array.isArray(o.players)||!Array.isArray(o.matches))throw 0;
+      S=o;io="";tab="players";
+    }catch(e){note="Los datos no son válidos.";render();return}
+  }
+  save();render();
+}
+
+function vPlayers(){
+  const reg=S.phase==="reg",n=S.players.length,used=new Set(S.matches.flatMap(m=>[m.w,m.l]));
+  return`${admin&&!S.players.length&&legacy()?`<div class="card"><p>Hay una liga guardada en este navegador.</p><button class="btn" data-a="adopt">Usar esa liga</button></div>`:""}<div class="card"><h2>Entrenadores inscritos</h2>${admin?`<div class="row"><input id="nm" maxlength="80" placeholder="Nombre, o varios separados por comas" ${reg?"":"disabled"}><button class="btn" data-a="add" ${reg?"":"disabled"}>Inscribir</button></div>`:""}
+  ${note?`<p class="err">${esc(note)}</p>`:""}
+  <p class="hint">${n} inscritos. Hacen falta 8 como mínimo para el torneo.${reg?"":" La inscripción está cerrada mientras dura el torneo."}</p>
+  <ul class="pl">${S.players.map(p=>`<li><span>${esc(p.name)}</span>${admin&&reg&&!used.has(p.id)?`<button class="ghost" data-a="del" data-id="${p.id}" aria-label="Quitar a ${esc(p.name)}">Quitar</button>`:""}</li>`).join("")}</ul></div>
+  ${admin?`<div class="card"><details><summary>Copia de seguridad y reinicio</summary>
+  <p class="hint">Los cambios se guardan en este navegador. Copia el texto para hacer una copia de seguridad.</p>
+  <div class="row" style="margin:8px 0"><button class="btn alt" data-a="export">Mostrar datos</button><button class="btn alt" data-a="import">Cargar datos pegados</button>
+  <button class="ghost" data-a="reset">${armed==="reset"?"¿Seguro? Pulsa otra vez":"Reiniciar toda la liga"}</button></div>
+  <textarea id="io" aria-label="Datos de la liga">${esc(io)}</textarea></details></div>`:""}`;
+}
+
+function vRank(){
+  const st=standings(),reg=S.phase==="reg",n=st.length;
+  const opts='<option value="">Elige…</option>'+S.players.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("");
+  let h="";
+  h+=`<div class="card"><h2>Busca tu clasificación</h2><input id="q" style="width:100%" placeholder="Escribe tu nombre de entrenador" value="${esc(q)}" aria-label="Buscar entrenador"><div id="found">${found()}</div></div>`;
+  if(reg&&admin){
+    h+=`<div class="card"><h2>Registrar un combate</h2>
+    ${n<2?'<p class="hint">Inscribe al menos a dos entrenadores en la pestaña Jugadores.</p>':`
+    <div class="row"><select id="sw" aria-label="Ganador">${opts.replace("Elige…","Ganador")}</select><select id="sl" aria-label="Perdedor">${opts.replace("Elige…","Perdedor")}</select>
+    <button class="btn" data-a="result">Registrar victoria</button></div>`}
+    ${note?`<p class="err">${esc(note)}</p>`:""}</div>`;
+  }
+  h+=`<div class="card"><h2>Clasificación</h2>${n?`<table><thead><tr><th class="n">#</th><th>Entrenador</th><th class="n">Elo</th><th class="n">V</th><th class="n">D</th></tr></thead><tbody>
+  ${st.map((r,i)=>`<tr class="${i<8?"q":""}"><td class="n">${i+1}</td><td>${i<8?"★ ":""}${esc(r.name)}</td><td class="n">${r.elo}</td><td class="n">${r.w}</td><td class="n">${r.l}</td></tr>`).join("")}</tbody></table>
+  <p class="hint">Los 8 primeros (★) pasan al torneo. Se ordena por Elo, luego victorias y luego derrotas.</p>`:'<p class="hint">Todavía no hay entrenadores inscritos.</p>'}
+  ${reg&&admin?`<div class="row" style="margin-top:12px"><button class="btn" data-a="close" ${n<8?"disabled":""}>Cerrar clasificación y generar cuadro</button></div>${n<8?`<p class="hint">Faltan ${8-n} entrenadores para poder cerrar.</p>`:""}`:""}</div>`;
+  if(S.matches.length)h+=`<div class="card"><h2>Historial de combates</h2><ul class="hist">${S.matches.map((m,i)=>[m,i]).reverse().map(([m,i])=>`<li><span><b>${esc(nm(m.w))}</b> vence a ${esc(nm(m.l))}</span>${reg&&admin?`<button class="ghost" data-a="undo" data-i="${i}">Deshacer</button>`:""}</li>`).join("")}</ul></div>`;
+  return h;
+}
+
+function card(b,P,i,next){
+  const[a,c]=P[i],w=b.w[i],both=a&&c;
+  const slot=id=>{
+    if(!id)return'<div class="slot empty">Por determinar</div>';
+    const cls=w?(w===id?"win":"lose"):"";
+    return`<button class="slot ${cls}" ${admin?(both?`data-a="win" data-i="${i}" data-p="${id}"`:"disabled"):'tabindex="-1" style="cursor:default"'}><span class="sd">#${b.seeds.indexOf(id)+1}</span>${esc(nm(id))}${w===id?" ✔":""}</button>`;
+  };
+  return`<div class="mc${i===next?" next":""}">${i===next?'<div class="tag">Siguiente combate</div>':""}${slot(a)}<div class="vs">contra</div>${slot(c)}${w&&admin?`<button class="ghost" data-a="clr" data-i="${i}">Deshacer resultado</button>`:""}</div>`;
+}
+
+function vBracket(){
+  const b=S.bracket;
+  if(!b)return'<div class="card"><h2>Torneo</h2><p class="hint">Cuando cierres la clasificación, aquí aparecerá el cuadro con los 8 mejores. Hacen falta 8 entrenadores inscritos.</p></div>';
+  const P=parts(b),next=P.findIndex((p,i)=>p[0]&&p[1]&&!b.w[i]);
+  let h=b.w[6]?`<div class="champ">Campeón de la Liga de los Ocho Maestros<b>🏆 ${esc(nm(b.w[6]))}</b></div>`:"";
+  h+='<div class="rule">Máximo 1 mecánica especial por combate (Megaevolución, Dinamax/Gigamax o Movimiento Z). Antes de cada combate, cura los equipos de ambos entrenadores.</div><div class="grid">';
+  for(const[t,sub,ids]of ROUNDS)h+=`<div class="col"><h3>${t} <small>${sub}</small></h3>${ids.map(i=>card(b,P,i,next)).join("")}</div>`;
+  h+=`</div>${admin?`<div class="row" style="margin-top:6px"><button class="ghost" data-a="reopen">${armed==="reopen"?"¿Seguro? Se borra el cuadro":"Reabrir clasificación"}</button></div>`:""}`;
+  return h;
+}
+
+function render(){
+  const ph=S.phase==="reg"?"Fase de clasificación":(S.bracket&&S.bracket.w[6]?"Torneo finalizado":"Torneo en curso");
+  const tabs=[["players","Jugadores ("+S.players.length+")"],["rank","Clasificación"],["bracket","Torneo"]];
+  const body=tab==="players"?vPlayers():tab==="rank"?vRank():vBracket();
+  $("#app").innerHTML=`<div class="wrap"><header><div class="ball"></div><div><h1>Liga de los Ocho Maestros</h1><p>Inscribe, registra combates y el cuadro se organiza solo.</p></div><span class="pill">${ph}</span></header>
+  ${admin?'<div class="rule"><b>Modo organizador.</b> Tus cambios se guardan en este navegador. Para que los vea todo el mundo, descarga la página y sube el archivo al alojamiento, sustituyendo el anterior.<div style="margin-top:8px"><button class="btn" data-a="dl">Descargar página actualizada</button></div></div>':""}<nav>${tabs.map(([k,l])=>`<button class="${tab===k?"on":""}" data-a="tab" data-v="${k}">${l}</button>`).join("")}</nav>${body}</div>`;
+  note="";
+}
+
+document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(t&&!t.disabled)act(t.dataset.a,t.dataset)});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="nm")act("add",{})});
+document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;const f=$("#found");if(f)f.innerHTML=found()}});
+render();
+</script>
+</body>
+</html>
